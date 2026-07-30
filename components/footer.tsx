@@ -35,9 +35,30 @@ export function Footer() {
   const footerRef = useRef(null)
   const isInView = useInView(footerRef, { once: true, margin: "-100px" })
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     setIsSubmitting(true)
-    setTimeout(() => setIsSubmitting(false), 2000)
+    try {
+      const response = await fetch('/api', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to subscribe')
+      }
+
+      // Reset form and show success
+      setEmail('')
+      // In a real app, you might show a success message
+    } catch (error) {
+      console.error('Subscription error:', error)
+      // In a real app, you might show an error message
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const footerLinks = [
